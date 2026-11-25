@@ -1,12 +1,9 @@
-import Header from './header';
+import Home from './Home.jsx';
 
 function App() {
   return (
-    <div>
-      <Header />
-      <p>Welcome to the Smart Expense Tracker!</p>
-    </div>
+    <Home />
   );
 }
 
-export default App
+export default App;
