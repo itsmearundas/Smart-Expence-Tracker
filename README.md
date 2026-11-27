@@ -1,16 +1,30 @@
-# React + Vite
+# Pennywise — Smart Expense Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Pennywise is a React expense tracker with a small Node.js API. The API validates every write and persists expenses in `data/expenses.json` (kept out of version control).
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+The development command starts the Vite app at `http://localhost:5173` and the API at `http://127.0.0.1:3001`. The Vite development server proxies `/api` requests to the API.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Expense API
 
-## Expanding the ESLint configuration
+- `GET /api/expenses` — list expenses; supports `category`, `from`, `to`, `q`, and `sort=newest|oldest`.
+- `POST /api/expenses` — create an expense.
+- `PUT /api/expenses/:id` — replace an expense's editable fields.
+- `DELETE /api/expenses/:id` — delete an expense.
+- `GET /api/summary?month=YYYY-MM` — return a month's total and per-category totals.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Expense writes require a positive amount up to 1,000,000 with at most two decimal places, a description of 1–80 characters, a supported category, and a real calendar date in `YYYY-MM-DD` format. The form applies the same checks before sending the request; the API independently validates the request.
+
+## Checks
+
+```sh
+npm test
+npm run lint
+npm run build
+```

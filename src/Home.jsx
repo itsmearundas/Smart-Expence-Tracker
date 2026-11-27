@@ -32,7 +32,7 @@ function Home() {
               A calmer way to track spending, find your rhythm, and feel good about what comes next.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#features">Take control <span aria-hidden="true">→</span></a>
+              <a className="button button-primary" href="/expenses">Take control <span aria-hidden="true">→</span></a>
               <a className="text-link" href="#how-it-works">See how it works</a>
             </div>
             <div className="social-proof">
@@ -89,7 +89,7 @@ function Home() {
             <p className="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
             <h2>Feel more at ease with your money.</h2>
           </div>
-          <a className="button button-light" href="#get-started">Let’s get started <span aria-hidden="true">→</span></a>
+          <a className="button button-light" href="/expenses">Let’s get started <span aria-hidden="true">→</span></a>
         </section>
       </main>
       <footer className="site-footer"><a className="brand" href="/" aria-label="Pennywise home"><span className="brand-mark" aria-hidden="true">$</span><span>Pennywise</span></a><p>Make every little choice count.</p></footer>

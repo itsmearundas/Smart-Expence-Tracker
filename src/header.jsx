@@ -6,10 +6,10 @@ function Header() {
         <span>Pennywise</span>
       </a>
       <nav className="main-nav" aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How it works</a>
+        <a href="/#features">Features</a>
+        <a href="/#how-it-works">How it works</a>
       </nav>
-      <a className="header-cta" href="#get-started">Get started <span aria-hidden="true">→</span></a>
+      <a className="header-cta" href="/expenses">Expenses <span aria-hidden="true">→</span></a>
     </header>
   );
 }
